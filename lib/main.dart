@@ -1,7 +1,9 @@
 import 'package:flutter/material.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:trade_assist/core/routing/app_router.dart';
 
 void main() {
-  runApp(TradeAssistApp());
+  runApp(ProviderScope(child: TradeAssistApp()));
 }
 
 class TradeAssistApp extends StatelessWidget {
@@ -9,6 +11,6 @@ class TradeAssistApp extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return MaterialApp(home: Scaffold());
+    return MaterialApp.router(routerConfig: router);
   }
 }
