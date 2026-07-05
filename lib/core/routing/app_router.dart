@@ -1,6 +1,6 @@
 import 'package:go_router/go_router.dart';
-import 'package:trade_assist/features/settings/presentation/settings_screen.dart';
 
+import '../../features/settings/presentation/settings_screen.dart';
 import '../../features/calculation/presentation/calculation_screen.dart';
 import '../../features/orders/presentation/order_management_screen.dart';
 

@@ -1,0 +1,69 @@
+import 'package:flutter/material.dart';
+
+import 'app_colors.dart';
+
+abstract class AppTheme {
+  static ThemeData get darkTheme => ThemeData(
+    useMaterial3: true,
+    brightness: Brightness.dark,
+    scaffoldBackgroundColor: AppColors.darkSurface,
+    shadowColor: AppColors.darkOnPrimary.withValues(alpha: 0.1),
+    appBarTheme: AppBarTheme(
+      backgroundColor: AppColors.darkOnPrimary.withValues(alpha: 0.1),
+    ),
+    textTheme: TextTheme(
+      bodyMedium: TextStyle(color: AppColors.darkTextMuted),
+      bodyLarge: TextStyle(color: AppColors.darkTextMuted),
+    ),
+    colorScheme: ColorScheme.dark(
+      primary: AppColors.darkNeonGreen,
+      onPrimary: AppColors.darkOnPrimary,
+
+      surface: AppColors.darkSurface,
+      surfaceContainer: AppColors.darkCard,
+      surfaceContainerLow: AppColors.darkCard.withValues(alpha: 0.6),
+      surfaceContainerLowest: AppColors.darkCard.withValues(alpha: 0.4),
+
+      onSurface: AppColors.darkTextPrimary,
+      onSurfaceVariant: AppColors.darkTextMuted,
+
+      outline: AppColors.darkBorder,
+      outlineVariant: AppColors.darkBorderLow,
+
+      error: AppColors.darkNeonError,
+      errorContainer: AppColors.darkNeonError.withValues(alpha: 0.25),
+    ),
+  );
+
+  static ThemeData get lightTheme => ThemeData(
+    useMaterial3: true,
+    brightness: Brightness.light,
+    scaffoldBackgroundColor: AppColors.lightSurface,
+    shadowColor: AppColors.lightOnPrimary.withValues(alpha: 0.1),
+    appBarTheme: AppBarTheme(
+      backgroundColor: AppColors.lightOnPrimary.withValues(alpha: 0.95),
+    ),
+    textTheme: TextTheme(
+      bodyMedium: TextStyle(color: AppColors.lightTextMuted),
+      bodyLarge: TextStyle(color: AppColors.lightTextMuted),
+    ),
+    colorScheme: ColorScheme.light(
+      primary: AppColors.lightGreen,
+      onPrimary: AppColors.lightOnPrimary,
+
+      surface: AppColors.lightSurface,
+      surfaceContainer: AppColors.lightCard,
+      surfaceContainerLow: AppColors.lightCard.withValues(alpha: 0.8),
+      surfaceContainerLowest: AppColors.lightCard.withValues(alpha: 0.6),
+
+      onSurface: AppColors.lightTextPrimary,
+      onSurfaceVariant: AppColors.lightTextMuted,
+
+      outline: AppColors.lightBorder,
+      outlineVariant: AppColors.lightBorder,
+
+      error: AppColors.lightError,
+      errorContainer: AppColors.lightError.withValues(alpha: 0.25),
+    ),
+  );
+}
