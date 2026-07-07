@@ -6,7 +6,7 @@ part 'theme_providers.g.dart';
 @riverpod
 class Theme extends _$Theme {
   @override
-  ThemeMode build() => .light;
+  ThemeMode build() => .dark;
 
   void toggle() {
     state = state == .light ? .dark : .light;

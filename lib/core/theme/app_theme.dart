@@ -9,7 +9,8 @@ abstract class AppTheme {
     scaffoldBackgroundColor: AppColors.darkSurface,
     shadowColor: AppColors.darkOnPrimary.withValues(alpha: 0.1),
     appBarTheme: AppBarTheme(
-      backgroundColor: AppColors.darkOnPrimary.withValues(alpha: 0.1),
+      elevation: 0,
+      backgroundColor: AppColors.darkAppBar,
     ),
     textTheme: TextTheme(
       bodyMedium: TextStyle(color: AppColors.darkTextMuted),
@@ -41,7 +42,8 @@ abstract class AppTheme {
     scaffoldBackgroundColor: AppColors.lightSurface,
     shadowColor: AppColors.lightOnPrimary.withValues(alpha: 0.1),
     appBarTheme: AppBarTheme(
-      backgroundColor: AppColors.lightOnPrimary.withValues(alpha: 0.95),
+      elevation: 0,
+      backgroundColor: AppColors.lightAppBar,
     ),
     textTheme: TextTheme(
       bodyMedium: TextStyle(color: AppColors.lightTextMuted),
@@ -60,7 +62,7 @@ abstract class AppTheme {
       onSurfaceVariant: AppColors.lightTextMuted,
 
       outline: AppColors.lightBorder,
-      outlineVariant: AppColors.lightBorder,
+      outlineVariant: AppColors.lightBorderLow,
 
       error: AppColors.lightError,
       errorContainer: AppColors.lightError.withValues(alpha: 0.25),

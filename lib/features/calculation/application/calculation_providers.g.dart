@@ -9,51 +9,51 @@ part of 'calculation_providers.dart';
 // GENERATED CODE - DO NOT MODIFY BY HAND
 // ignore_for_file: type=lint, type=warning
 
-@ProviderFor(TradeCalcService)
-final tradeCalcServiceProvider = TradeCalcServiceProvider._();
+@ProviderFor(AccountMetrics)
+final accountMetricsProvider = AccountMetricsProvider._();
 
-final class TradeCalcServiceProvider
-    extends $NotifierProvider<TradeCalcService, CalculationService> {
-  TradeCalcServiceProvider._()
+final class AccountMetricsProvider
+    extends $NotifierProvider<AccountMetrics, AccountMetric> {
+  AccountMetricsProvider._()
     : super(
         from: null,
         argument: null,
         retry: null,
-        name: r'tradeCalcServiceProvider',
+        name: r'accountMetricsProvider',
         isAutoDispose: true,
         dependencies: null,
         $allTransitiveDependencies: null,
       );
 
   @override
-  String debugGetCreateSourceHash() => _$tradeCalcServiceHash();
+  String debugGetCreateSourceHash() => _$accountMetricsHash();
 
   @$internal
   @override
-  TradeCalcService create() => TradeCalcService();
+  AccountMetrics create() => AccountMetrics();
 
   /// {@macro riverpod.override_with_value}
-  Override overrideWithValue(CalculationService value) {
+  Override overrideWithValue(AccountMetric value) {
     return $ProviderOverride(
       origin: this,
-      providerOverride: $SyncValueProvider<CalculationService>(value),
+      providerOverride: $SyncValueProvider<AccountMetric>(value),
     );
   }
 }
 
-String _$tradeCalcServiceHash() => r'2c8fa2a593ab414489b757c41233634d9e426eb5';
+String _$accountMetricsHash() => r'1fc2be3c674a2e6d2b10b442fbc2b7d33a6a047b';
 
-abstract class _$TradeCalcService extends $Notifier<CalculationService> {
-  CalculationService build();
+abstract class _$AccountMetrics extends $Notifier<AccountMetric> {
+  AccountMetric build();
   @$mustCallSuper
   @override
   WhenComplete runBuild() {
-    final ref = this.ref as $Ref<CalculationService, CalculationService>;
+    final ref = this.ref as $Ref<AccountMetric, AccountMetric>;
     final element =
         ref.element
             as $ClassProviderElement<
-              AnyNotifier<CalculationService, CalculationService>,
-              CalculationService,
+              AnyNotifier<AccountMetric, AccountMetric>,
+              AccountMetric,
               Object?,
               Object?
             >;
@@ -61,99 +61,51 @@ abstract class _$TradeCalcService extends $Notifier<CalculationService> {
   }
 }
 
-@ProviderFor(_calculationService)
-final _calculationServiceProvider = _CalculationServiceProvider._();
+@ProviderFor(TradeInputs)
+final tradeInputsProvider = TradeInputsProvider._();
 
-final class _CalculationServiceProvider
-    extends
-        $FunctionalProvider<
-          CalculationService,
-          CalculationService,
-          CalculationService
-        >
-    with $Provider<CalculationService> {
-  _CalculationServiceProvider._()
+final class TradeInputsProvider
+    extends $NotifierProvider<TradeInputs, TradeInput> {
+  TradeInputsProvider._()
     : super(
         from: null,
         argument: null,
         retry: null,
-        name: r'_calculationServiceProvider',
+        name: r'tradeInputsProvider',
         isAutoDispose: true,
         dependencies: null,
         $allTransitiveDependencies: null,
       );
 
   @override
-  String debugGetCreateSourceHash() => _$_calculationServiceHash();
+  String debugGetCreateSourceHash() => _$tradeInputsHash();
 
   @$internal
   @override
-  $ProviderElement<CalculationService> $createElement(
-    $ProviderPointer pointer,
-  ) => $ProviderElement(pointer);
-
-  @override
-  CalculationService create(Ref ref) {
-    return _calculationService(ref);
-  }
+  TradeInputs create() => TradeInputs();
 
   /// {@macro riverpod.override_with_value}
-  Override overrideWithValue(CalculationService value) {
+  Override overrideWithValue(TradeInput value) {
     return $ProviderOverride(
       origin: this,
-      providerOverride: $SyncValueProvider<CalculationService>(value),
+      providerOverride: $SyncValueProvider<TradeInput>(value),
     );
   }
 }
 
-String _$_calculationServiceHash() =>
-    r'36280d1d8d8d4e24fa95396b7a851e41e9d0d393';
+String _$tradeInputsHash() => r'6ebfac0931274b27e864a39097449bae9f0b0c84';
 
-@ProviderFor(TradeInput)
-final tradeInputProvider = TradeInputProvider._();
-
-final class TradeInputProvider
-    extends $NotifierProvider<TradeInput, TradeInputs> {
-  TradeInputProvider._()
-    : super(
-        from: null,
-        argument: null,
-        retry: null,
-        name: r'tradeInputProvider',
-        isAutoDispose: true,
-        dependencies: null,
-        $allTransitiveDependencies: null,
-      );
-
-  @override
-  String debugGetCreateSourceHash() => _$tradeInputHash();
-
-  @$internal
-  @override
-  TradeInput create() => TradeInput();
-
-  /// {@macro riverpod.override_with_value}
-  Override overrideWithValue(TradeInputs value) {
-    return $ProviderOverride(
-      origin: this,
-      providerOverride: $SyncValueProvider<TradeInputs>(value),
-    );
-  }
-}
-
-String _$tradeInputHash() => r'c01c0ce021dbacdd312b5cd3c675ab46b1e6843e';
-
-abstract class _$TradeInput extends $Notifier<TradeInputs> {
-  TradeInputs build();
+abstract class _$TradeInputs extends $Notifier<TradeInput> {
+  TradeInput build();
   @$mustCallSuper
   @override
   WhenComplete runBuild() {
-    final ref = this.ref as $Ref<TradeInputs, TradeInputs>;
+    final ref = this.ref as $Ref<TradeInput, TradeInput>;
     final element =
         ref.element
             as $ClassProviderElement<
-              AnyNotifier<TradeInputs, TradeInputs>,
-              TradeInputs,
+              AnyNotifier<TradeInput, TradeInput>,
+              TradeInput,
               Object?,
               Object?
             >;
@@ -161,43 +113,43 @@ abstract class _$TradeInput extends $Notifier<TradeInputs> {
   }
 }
 
-@ProviderFor(calculation)
-final calculationProvider = CalculationProvider._();
+@ProviderFor(tradeCalc)
+final tradeCalcProvider = TradeCalcProvider._();
 
-final class CalculationProvider
-    extends $FunctionalProvider<Calculation, Calculation, Calculation>
-    with $Provider<Calculation> {
-  CalculationProvider._()
+final class TradeCalcProvider
+    extends $FunctionalProvider<TradeCalc, TradeCalc, TradeCalc>
+    with $Provider<TradeCalc> {
+  TradeCalcProvider._()
     : super(
         from: null,
         argument: null,
         retry: null,
-        name: r'calculationProvider',
+        name: r'tradeCalcProvider',
         isAutoDispose: true,
         dependencies: null,
         $allTransitiveDependencies: null,
       );
 
   @override
-  String debugGetCreateSourceHash() => _$calculationHash();
+  String debugGetCreateSourceHash() => _$tradeCalcHash();
 
   @$internal
   @override
-  $ProviderElement<Calculation> $createElement($ProviderPointer pointer) =>
+  $ProviderElement<TradeCalc> $createElement($ProviderPointer pointer) =>
       $ProviderElement(pointer);
 
   @override
-  Calculation create(Ref ref) {
-    return calculation(ref);
+  TradeCalc create(Ref ref) {
+    return tradeCalc(ref);
   }
 
   /// {@macro riverpod.override_with_value}
-  Override overrideWithValue(Calculation value) {
+  Override overrideWithValue(TradeCalc value) {
     return $ProviderOverride(
       origin: this,
-      providerOverride: $SyncValueProvider<Calculation>(value),
+      providerOverride: $SyncValueProvider<TradeCalc>(value),
     );
   }
 }
 
-String _$calculationHash() => r'5b4fe85a5ff8c675111bad13cb5683896558c932';
+String _$tradeCalcHash() => r'4ccaf4f1fb931d9e62f478e7487e82e18d008f88';

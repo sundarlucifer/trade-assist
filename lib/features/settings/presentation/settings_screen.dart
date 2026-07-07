@@ -18,12 +18,14 @@ class SettingsScreen extends ConsumerWidget {
           padding: const EdgeInsets.only(left: 18),
           child: GestureDetector(
             onTap: () => Navigator.of(context).pop(),
-            child: Row(
-              children: [
-                Icon(Icons.chevron_left, size: 18, color: colors.onSurfaceVariant),
-                const SizedBox(width: 4),
-                Text('BACK', style: TextStyle(fontSize: 12, color: colors.onSurfaceVariant)),
-              ],
+            child: Material(
+              child: Row(
+                children: [
+                  Icon(Icons.chevron_left, size: 18, color: colors.onSurfaceVariant),
+                  const SizedBox(width: 4),
+                  Text('BACK', style: TextStyle(fontSize: 12, color: colors.onSurfaceVariant)),
+                ],
+              ),
             ),
           ),
         ),
