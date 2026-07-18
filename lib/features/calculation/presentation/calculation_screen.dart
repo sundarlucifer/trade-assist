@@ -38,7 +38,6 @@ class CalculationScreen extends ConsumerWidget {
                     ),
                     shape: Border(
                       bottom: BorderSide(
-                        width: 1,
                         color: colors.outlineVariant,
                       ),
                     ),
@@ -72,7 +71,7 @@ class _SettingsButton extends StatelessWidget {
       color: colors.surfaceContainer,
       shape: RoundedRectangleBorder(
         borderRadius: .circular(12),
-        side: BorderSide(color: colors.outline, width: 1),
+        side: BorderSide(color: colors.outline),
       ),
       child: InkWell(
         onTap: () => context.go('/settings'),
@@ -105,7 +104,7 @@ class _AccountMetrics extends ConsumerWidget {
         const SizedBox(height: 11.25),
         InputField(
           title: 'ACCOUNT SIZE',
-          leadingSymbol: '\$',
+          leadingSymbol: Icons.currency_rupee,
           hintText: '50000.00',
           textInputAction: .next,
           value: metrics.size ?? '',
@@ -118,7 +117,7 @@ class _AccountMetrics extends ConsumerWidget {
               child: InputField(
                 title: 'RISK',
                 hintText: '2.5',
-                trailingSymbol: '%',
+                trailingSymbol: Icons.percent,
                 textInputAction: .next,
                 value: metrics.riskPct ?? '',
                 onChanged: notifier.updateRiskPct,
@@ -129,7 +128,7 @@ class _AccountMetrics extends ConsumerWidget {
               child: InputField(
                 title: 'PROFIT',
                 hintText: '5.25',
-                trailingSymbol: '%',
+                trailingSymbol: Icons.percent,
                 textInputAction: .next,
                 value: metrics.profitPct ?? '',
                 onChanged: notifier.updateProfitPct,
@@ -266,7 +265,7 @@ class _TradeSetupState extends ConsumerState<_TradeSetup> {
                   decoration: BoxDecoration(
                     borderRadius: .circular(10),
                     color: _colorForType(inputs.type!, 0.1),
-                    border: Border.all(color: _colorForType(inputs.type!, 0.3)),
+                    border: .all(color: _colorForType(inputs.type!, 0.3)),
                   ),
                   padding: .symmetric(horizontal: 9.38, vertical: 1.88),
                   child: Text(
@@ -291,7 +290,7 @@ class _TradeSetupState extends ConsumerState<_TradeSetup> {
               child: InputField(
                 title: 'ENTRY PRICE',
                 hintText: '100',
-                leadingSymbol: '\$',
+                leadingSymbol: Icons.currency_rupee,
                 focusNode: _entryFocus,
                 textInputAction: .next,
                 value: inputs.entry ?? '',
@@ -304,7 +303,7 @@ class _TradeSetupState extends ConsumerState<_TradeSetup> {
                 title: 'STOP LOSS',
                 error: true,
                 hintText: '95',
-                leadingSymbol: '\$',
+                leadingSymbol: Icons.currency_rupee,
                 focusNode: _stopFocus,
                 textInputAction: .previous,
                 value: inputs.stopLoss ?? '',
@@ -320,7 +319,7 @@ class _TradeSetupState extends ConsumerState<_TradeSetup> {
           decoration: BoxDecoration(
             borderRadius: .circular(5.63),
             color: colors.surfaceContainerLow,
-            border: Border.all(color: colors.outlineVariant, width: 1),
+            border: .all(color: colors.outlineVariant),
           ),
           child: Row(
             mainAxisAlignment: .spaceBetween,
@@ -362,7 +361,7 @@ class _BottomBar extends ConsumerWidget {
             decoration: BoxDecoration(
               borderRadius: .circular(9.63),
               color: colors.surfaceContainerLowest,
-              border: Border.all(color: colors.outlineVariant),
+              border: .all(color: colors.outlineVariant),
             ),
             child: Row(
               children: [

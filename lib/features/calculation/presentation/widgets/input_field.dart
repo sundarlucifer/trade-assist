@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
 
 class InputField extends StatefulWidget {
-  const InputField({
+  InputField({
     super.key,
     this.onChanged,
     this.focusNode,
@@ -9,17 +9,20 @@ class InputField extends StatefulWidget {
     this.error = false,
     this.hintText = '',
     this.leadingSymbol,
+    this.secret = false,
     this.trailingSymbol,
     this.textInputAction,
+    TextInputType? keyboardType,
     required this.title,
-  });
+  }) : keyboardType = keyboardType ?? .numberWithOptions(decimal: true);
 
-  final bool error;
+  final bool error, secret;
   final FocusNode? focusNode;
+  final TextInputType keyboardType;
   final String title, hintText, value;
   final ValueChanged<String>? onChanged;
   final TextInputAction? textInputAction;
-  final String? leadingSymbol, trailingSymbol;
+  final IconData? leadingSymbol, trailingSymbol;
 
   @override
   State<InputField> createState() => _InputFieldState();
@@ -27,10 +30,12 @@ class InputField extends StatefulWidget {
 
 class _InputFieldState extends State<InputField> {
   late TextEditingController _controller;
+  late bool _obscureText;
 
   @override
   void initState() {
     super.initState();
+    _obscureText = true;
     _controller = TextEditingController(text: widget.value);
   }
 
@@ -69,7 +74,6 @@ class _InputFieldState extends State<InputField> {
             borderRadius: .circular(5.63),
             border: .all(
               color: widget.error ? colors.errorContainer : colors.outline,
-              width: 1,
             ),
           ),
           child: Row(
@@ -77,20 +81,24 @@ class _InputFieldState extends State<InputField> {
               if (widget.leadingSymbol != null) ...[
                 Padding(
                   padding: .all(11.25),
-                  child: Text(
+                  child: Icon(
                     widget.leadingSymbol!,
-                    style: TextStyle(fontSize: 11.25, height: 1.33),
+                    size: 13,
+                    color: colors.onSurfaceVariant,
                   ),
                 ),
                 Container(width: 1, height: 43, color: colors.outline),
               ],
               Expanded(
                 child: TextField(
+                  style: inputStyle,
                   controller: _controller,
+                  textAlignVertical: .center,
                   onChanged: widget.onChanged,
                   focusNode: widget.focusNode,
-                  textAlignVertical: .center,
+                  keyboardType: widget.keyboardType,
                   textInputAction: widget.textInputAction,
+                  obscureText: widget.secret ? _obscureText : false,
                   decoration: InputDecoration(
                     isDense: true,
                     border: .none,
@@ -101,17 +109,32 @@ class _InputFieldState extends State<InputField> {
                       color: colors.outline,
                     ),
                   ),
-                  style: inputStyle,
-                  keyboardType: .numberWithOptions(decimal: true),
                 ),
               ),
-              if (widget.trailingSymbol != null) ...[
+              if (widget.secret) ...[
+                Container(width: 1, height: 43, color: colors.outline),
+                InkWell(
+                  onTap: () => setState(() => _obscureText = !_obscureText),
+                  child: Padding(
+                    padding: .all(11.25),
+                    child: Icon(
+                      _obscureText
+                          ? Icons.visibility_off_outlined
+                          : Icons.visibility_outlined,
+                      size: 13,
+                      color: colors.onSurfaceVariant,
+                    ),
+                  ),
+                ),
+              ],
+              if (!widget.secret && widget.trailingSymbol != null) ...[
                 Container(width: 1, height: 43, color: colors.outline),
                 Padding(
                   padding: .all(11.25),
-                  child: Text(
+                  child: Icon(
                     widget.trailingSymbol!,
-                    style: TextStyle(fontSize: 11.25, height: 1.33),
+                    size: 13,
+                    color: colors.onSurfaceVariant,
                   ),
                 ),
               ],

@@ -11,6 +11,7 @@ abstract class AppTheme {
     appBarTheme: AppBarTheme(
       elevation: 0,
       backgroundColor: AppColors.darkAppBar,
+      surfaceTintColor: AppColors.darkAppBar,
     ),
     textTheme: TextTheme(
       bodyMedium: TextStyle(color: AppColors.darkTextMuted),
@@ -19,6 +20,9 @@ abstract class AppTheme {
     colorScheme: ColorScheme.dark(
       primary: AppColors.darkNeonGreen,
       onPrimary: AppColors.darkOnPrimary,
+
+      tertiary: AppColors.blue,
+      tertiaryContainer: AppColors.blue.withValues(alpha: 0.1),
 
       surface: AppColors.darkSurface,
       surfaceContainer: AppColors.darkCard,
@@ -44,6 +48,7 @@ abstract class AppTheme {
     appBarTheme: AppBarTheme(
       elevation: 0,
       backgroundColor: AppColors.lightAppBar,
+      surfaceTintColor: AppColors.lightAppBar,
     ),
     textTheme: TextTheme(
       bodyMedium: TextStyle(color: AppColors.lightTextMuted),
@@ -52,6 +57,9 @@ abstract class AppTheme {
     colorScheme: ColorScheme.light(
       primary: AppColors.lightGreen,
       onPrimary: AppColors.lightOnPrimary,
+
+      tertiary: AppColors.blue,
+      tertiaryContainer: AppColors.blue.withValues(alpha: 0.1),
 
       surface: AppColors.lightSurface,
       surfaceContainer: AppColors.lightCard,

@@ -24,4 +24,8 @@ class AppColors {
   static const lightBorder = Color(0xFFD8DADF);
   static const lightBorderLow = Color(0xFFDEE0E3);
   static const lightError = Color(0xFFDC2626);
+
+  // Generic
+  static const blue = Color(0xFF00B4D8);
+  static const yellow = Color(0xFFFDC700);
 }
