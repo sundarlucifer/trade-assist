@@ -9,11 +9,11 @@ part of 'theme_providers.dart';
 // GENERATED CODE - DO NOT MODIFY BY HAND
 // ignore_for_file: type=lint, type=warning
 
-@ProviderFor(Theme)
-final themeProvider = ThemeProvider._();
+@ProviderFor(_Theme)
+final themeProvider = _ThemeProvider._();
 
-final class ThemeProvider extends $NotifierProvider<Theme, ThemeMode> {
-  ThemeProvider._()
+final class _ThemeProvider extends $NotifierProvider<_Theme, ThemeMode> {
+  _ThemeProvider._()
     : super(
         from: null,
         argument: null,
@@ -25,11 +25,11 @@ final class ThemeProvider extends $NotifierProvider<Theme, ThemeMode> {
       );
 
   @override
-  String debugGetCreateSourceHash() => _$themeHash();
+  String debugGetCreateSourceHash() => _$_themeHash();
 
   @$internal
   @override
-  Theme create() => Theme();
+  _Theme create() => _Theme();
 
   /// {@macro riverpod.override_with_value}
   Override overrideWithValue(ThemeMode value) {
@@ -40,7 +40,7 @@ final class ThemeProvider extends $NotifierProvider<Theme, ThemeMode> {
   }
 }
 
-String _$themeHash() => r'1425f3ad636150d2c1bb16d32c785e4a84d63ede';
+String _$_themeHash() => r'ae60f473a06dd8b6c10346a03b874f3fc2bc9530';
 
 abstract class _$Theme extends $Notifier<ThemeMode> {
   ThemeMode build();

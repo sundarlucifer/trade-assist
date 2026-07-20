@@ -12,6 +12,8 @@ class AppColors {
   static const darkBorder = Color(0xFF262A33);
   static const darkBorderLow = Color(0x12FFFFFF);
   static const darkNeonError = Color(0xFFFF3B3B);
+  static const darkBlue = Color(0xFF00B4D8);
+
 
   // LIGHT THEME
   static const lightSurface = Color(0xFFF4F6F9);
@@ -24,8 +26,8 @@ class AppColors {
   static const lightBorder = Color(0xFFD8DADF);
   static const lightBorderLow = Color(0xFFDEE0E3);
   static const lightError = Color(0xFFDC2626);
+  static const lightBlue = Color(0xFF0096B7);
 
   // Generic
-  static const blue = Color(0xFF00B4D8);
   static const yellow = Color(0xFFFDC700);
 }

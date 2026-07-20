@@ -20,9 +20,10 @@ abstract class AppTheme {
     colorScheme: ColorScheme.dark(
       primary: AppColors.darkNeonGreen,
       onPrimary: AppColors.darkOnPrimary,
+      primaryContainer: AppColors.darkNeonGreen.withValues(alpha: 0.1),
 
-      tertiary: AppColors.blue,
-      tertiaryContainer: AppColors.blue.withValues(alpha: 0.1),
+      tertiary: AppColors.darkBlue,
+      tertiaryContainer: AppColors.darkBlue.withValues(alpha: 0.1),
 
       surface: AppColors.darkSurface,
       surfaceContainer: AppColors.darkCard,
@@ -36,7 +37,7 @@ abstract class AppTheme {
       outlineVariant: AppColors.darkBorderLow,
 
       error: AppColors.darkNeonError,
-      errorContainer: AppColors.darkNeonError.withValues(alpha: 0.25),
+      errorContainer: AppColors.darkNeonError.withValues(alpha: 0.1),
     ),
   );
 
@@ -57,9 +58,10 @@ abstract class AppTheme {
     colorScheme: ColorScheme.light(
       primary: AppColors.lightGreen,
       onPrimary: AppColors.lightOnPrimary,
+      primaryContainer: AppColors.lightGreen.withValues(alpha: 0.1),
 
-      tertiary: AppColors.blue,
-      tertiaryContainer: AppColors.blue.withValues(alpha: 0.1),
+      tertiary: AppColors.lightBlue,
+      tertiaryContainer: AppColors.lightBlue.withValues(alpha: 0.1),
 
       surface: AppColors.lightSurface,
       surfaceContainer: AppColors.lightCard,
@@ -73,7 +75,7 @@ abstract class AppTheme {
       outlineVariant: AppColors.lightBorderLow,
 
       error: AppColors.lightError,
-      errorContainer: AppColors.lightError.withValues(alpha: 0.25),
+      errorContainer: AppColors.lightError.withValues(alpha: 0.1),
     ),
   );
 }

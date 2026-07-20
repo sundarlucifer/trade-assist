@@ -2,11 +2,14 @@ import 'dart:math' as math;
 
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-import 'package:trade_assist/features/calculation/presentation/widgets/input_field.dart';
-import 'package:trade_assist/features/settings/presentation/widgets/toggle_button.dart';
+import 'package:flutter_riverpod/src/core.dart';
 
 import '../../../core/theme/app_colors.dart';
-import '../../../core/theme/theme_providers.dart' as tp;
+import '../../../core/theme/theme_providers.dart';
+import '../../calculation/presentation/widgets/input_field.dart';
+import '../application/settings_providers.dart';
+import 'widgets/shield_shlash_icon.dart';
+import 'widgets/toggle_button.dart';
 
 class SettingsScreen extends ConsumerWidget {
   const SettingsScreen({super.key});
@@ -77,7 +80,7 @@ class _Appearance extends ConsumerWidget {
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final colors = Theme.of(context).colorScheme;
-    var mode = ref.watch(tp.themeProvider);
+    var mode = ref.watch(themeProvider);
     return Column(
       children: [
         Padding(
@@ -140,7 +143,6 @@ class _Appearance extends ConsumerWidget {
                         color: colors.onSurface,
                       ),
                     ),
-                    // TODO: Update with state
                     Text(
                       '${mode == .dark ? 'Dark' : 'Light'} theme active',
                       style: TextStyle(fontSize: 10),
@@ -150,7 +152,7 @@ class _Appearance extends ConsumerWidget {
                 const Spacer(),
                 ToggleButton(
                   value: mode == .dark,
-                  onChanged: ref.watch(tp.themeProvider.notifier).toggle,
+                  onChanged: ref.watch(themeProvider.notifier).toggle,
                 ),
               ],
             ),
@@ -174,7 +176,7 @@ class _AppInfo extends ConsumerWidget {
             Icon(Icons.trending_up, color: colors.primary, size: 11),
             const SizedBox(width: 5.6),
             Text(
-              'Trade Assit v1.0.0',
+              'Trade Assit v1.0.0', // TODO: Read from pubspec
               style: TextStyle(height: 1.5, fontSize: 10, letterSpacing: 0.5),
             ),
           ],
@@ -194,10 +196,35 @@ class _AppInfo extends ConsumerWidget {
   }
 }
 
-class _Broker extends ConsumerWidget {
+class _Broker extends ConsumerStatefulWidget {
   @override
-  Widget build(BuildContext context, WidgetRef ref) {
+  ConsumerState<_Broker> createState() => _BrokerState();
+}
+
+class _BrokerState extends ConsumerState<_Broker> {
+  late final TextEditingController _keyCtrl, _secretCtrl;
+
+  @override
+  void initState() {
+    super.initState();
+    final creds = ref.read(brokerCredsProvider);
+    _keyCtrl = TextEditingController(text: creds.apiKey ?? '');
+    _secretCtrl = TextEditingController(text: creds.apiSecret ?? '');
+  }
+
+  @override
+  void dispose() {
+    _keyCtrl.dispose();
+    _secretCtrl.dispose();
+    super.dispose();
+  }
+
+  @override
+  Widget build(BuildContext context) {
     final colors = Theme.of(context).colorScheme;
+    final creds = ref.watch(brokerCredsProvider);
+    final notifier = ref.watch(brokerCredsProvider.notifier);
+    // TODO: Listen for provider async initialisation
     return Column(
       children: [
         Padding(
@@ -225,25 +252,16 @@ class _Broker extends ConsumerWidget {
                 padding: .symmetric(horizontal: 15, vertical: 11.25),
                 child: Row(
                   children: [
-                    // TODO: Update with state
-                    Stack(
-                      alignment: .center,
-                      children: [
-                        Icon(
-                          Icons.shield_outlined,
-                          size: 13,
-                          color: colors.onSurfaceVariant,
-                        ),
-                        Transform.rotate(
-                          angle: math.pi / 4,
-                          child: Icon(
-                            Icons.horizontal_rule,
+                    creds.isSet
+                        ? Icon(
+                            Icons.shield_outlined,
+                            size: 13,
+                            color: colors.primary,
+                          )
+                        : ShieldShlashIcon(
                             size: 13,
                             color: colors.onSurfaceVariant,
                           ),
-                        ),
-                      ],
-                    ),
                     const SizedBox(width: 7.5),
                     Text(
                       'INTERACTIVE BROKER',
@@ -253,17 +271,24 @@ class _Broker extends ConsumerWidget {
                     Container(
                       decoration: BoxDecoration(
                         borderRadius: .circular(10),
-                        color: colors.surfaceContainer,
-                        border: .all(color: colors.outlineVariant),
+                        color: creds.isSet
+                            ? colors.primaryContainer
+                            : colors.surfaceContainer,
+                        border: .all(
+                          color: creds.isSet
+                              ? colors.primary.withValues(alpha: 0.25)
+                              : colors.outlineVariant,
+                        ),
                       ),
                       padding: .symmetric(horizontal: 7.5, vertical: 1.88),
                       child: Text(
-                        'NOT SET', // TODO: Update with state
+                        creds.isSet ? 'CONNECTED' : 'NOT SET',
                         style: TextStyle(
                           height: 1.5,
                           fontSize: 10,
                           fontWeight: .bold,
                           letterSpacing: 0.5,
+                          color: creds.isSet ? colors.primary : null,
                         ),
                       ),
                     ),
@@ -277,28 +302,27 @@ class _Broker extends ConsumerWidget {
                   children: [
                     InputField(
                       title: 'API KEY',
-                      value: '', // TODO: Read from state
                       secret: true,
                       keyboardType: .text,
+                      controller: _keyCtrl,
                       textInputAction: .next,
                       leadingSymbol: Icons.vpn_key_outlined,
                       hintText: 'Enter your API key',
-                      onChanged: (val) {}, // TODO: Update notifier
                     ),
                     const SizedBox(height: 11.25),
                     InputField(
                       title: 'API SECRET',
-                      value: '', // TODO: Read from state
                       secret: true,
                       keyboardType: .text,
                       textInputAction: .done,
+                      controller: _secretCtrl,
                       leadingSymbol: Icons.lock_outlined,
                       hintText: 'Enter your API secret',
-                      onChanged: (val) {}, // TODO: Update notifier
                     ),
                     const SizedBox(height: 11.25),
                     InkWell(
-                      onTap: () {}, // TODO: Update notifier
+                      onTap: () =>
+                          notifier.saveCreds(_keyCtrl.text, _secretCtrl.text),
                       borderRadius: .circular(5.63),
                       child: Container(
                         height: 37.5,
@@ -345,7 +369,9 @@ class _Broker extends ConsumerWidget {
 class _Paper extends ConsumerWidget {
   @override
   Widget build(BuildContext context, WidgetRef ref) {
-    final enabled = false; // TODO: Read from state
+    final isPaper = ref.watch(tradeModeProvider) == .paper;
+    final isBrokerSet = ref.watch(brokerCredsProvider).isSet;
+    final notifier = ref.watch(tradeModeProvider.notifier);
     final colors = Theme.of(context).colorScheme;
     return Column(
       children: [
@@ -384,7 +410,7 @@ class _Paper extends ConsumerWidget {
                     child: Icon(
                       Icons.science_outlined,
                       size: 13,
-                      color: enabled
+                      color: isPaper
                           ? colors.tertiary
                           : colors.onSurfaceVariant,
                     ),
@@ -402,14 +428,13 @@ class _Paper extends ConsumerWidget {
                         color: colors.onSurface,
                       ),
                     ),
-                    // TODO: Update with state
                     Text(
-                      enabled
+                      isPaper
                           ? 'Simulated · No real capital'
                           : 'Live · Real capital at risk',
                       style: TextStyle(
                         fontSize: 10,
-                        color: enabled
+                        color: isPaper
                             ? colors.tertiary
                             : colors.onSurfaceVariant,
                       ),
@@ -417,15 +442,41 @@ class _Paper extends ConsumerWidget {
                   ],
                 ),
                 const Spacer(),
-                ToggleButton(
-                  value: enabled,
-                  onChanged: () {}, // TODO: Update notifier
-                ),
+                ToggleButton(value: isPaper, onChanged: notifier.toggle),
               ],
             ),
           ),
         ),
+        const SizedBox(height: 7.5),
+        if (isPaper || isBrokerSet) _infoBox(isPaper, colors),
       ],
+    );
+  }
+
+  Container _infoBox(bool isPaper, ColorScheme colors) {
+    final fgColor = isPaper ? colors.tertiary : colors.error;
+    final bgColor = isPaper ? colors.tertiaryContainer : colors.errorContainer;
+    return Container(
+      decoration: BoxDecoration(
+        borderRadius: .circular(5.63),
+        color: bgColor,
+        border: Border.all(color: fgColor.withValues(alpha: 0.2)),
+      ),
+      padding: .symmetric(horizontal: 11.25, vertical: 9.38),
+      child: Row(
+        children: [
+          isPaper
+              ? Icon(Icons.science_outlined, size: 12, color: fgColor)
+              : ShieldShlashIcon(size: 12, color: fgColor),
+          const SizedBox(width: 7.5),
+          Text(
+            isPaper
+                ? 'Paper mode — all orders will be simulated.'
+                : 'Live mode — real orders will be placed.',
+            style: TextStyle(height: 1.63, fontSize: 10, color: fgColor),
+          ),
+        ],
+      ),
     );
   }
 }

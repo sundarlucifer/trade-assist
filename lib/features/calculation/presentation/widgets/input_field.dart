@@ -6,6 +6,7 @@ class InputField extends StatefulWidget {
     this.onChanged,
     this.focusNode,
     this.value = '',
+    this.controller,
     this.error = false,
     this.hintText = '',
     this.leadingSymbol,
@@ -22,6 +23,7 @@ class InputField extends StatefulWidget {
   final String title, hintText, value;
   final ValueChanged<String>? onChanged;
   final TextInputAction? textInputAction;
+  final TextEditingController? controller;
   final IconData? leadingSymbol, trailingSymbol;
 
   @override
@@ -36,7 +38,8 @@ class _InputFieldState extends State<InputField> {
   void initState() {
     super.initState();
     _obscureText = true;
-    _controller = TextEditingController(text: widget.value);
+    _controller =
+        widget.controller ?? TextEditingController(text: widget.value);
   }
 
   @override
@@ -49,7 +52,7 @@ class _InputFieldState extends State<InputField> {
 
   @override
   void dispose() {
-    _controller.dispose();
+    if (widget.controller == null) _controller.dispose();
     super.dispose();
   }
 

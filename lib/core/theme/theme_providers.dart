@@ -3,8 +3,8 @@ import 'package:riverpod_annotation/riverpod_annotation.dart';
 
 part 'theme_providers.g.dart';
 
-@riverpod
-class Theme extends _$Theme {
+@Riverpod(name: 'themeProvider')
+class _Theme extends _$Theme {
   @override
   ThemeMode build() => .dark;
 
